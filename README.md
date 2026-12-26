@@ -1,6 +1,36 @@
 # Pocket Notes · Flutter Quickstart for Anythink Cloud
 
-A community Flutter example for Android and iOS using the [Anythink Cloud](https://anythink.cloud) REST API directly — no backend code, administrator credentials, or API keys required on the client.
+A community Flutter example for Android and iOS using the [Anythink Cloud](https://anythink.cloud) REST API directly — no custom backend code, administrator credentials, or API keys required on the client.
+
+> [!NOTE]
+> **Architecture Disclaimer:** This repository is intentionally kept lightweight and flat (`StatefulWidget` + a single REST client class) since it was built as a quick test/quickstart to demonstrate Anythink Cloud's authentication, single-flight JWT refresh rotation, and Row-Level Security with minimal boilerplate. It is **not** intended as a production Flutter architecture reference — in a production application, I would structure this with proper layered architecture, state management (e.g., BLoC / Riverpod), repository & data-source boundaries, dependency injection, and dedicated routing.
+
+## Screenshots (Tested Live on Android + Anythink `uk01-lon`)
+
+<table>
+  <tr>
+    <td align="center" width="20%">
+      <img src="docs/screenshots/01-auth.jpg" alt="Create account & Sign in" width="100%" /><br />
+      <sub><b>1. Auth & Server Bar</b><br />Sign in / Register + regional endpoint</sub>
+    </td>
+    <td align="center" width="20%">
+      <img src="docs/screenshots/02-composer.jpg" alt="New private note composer" width="100%" /><br />
+      <sub><b>2. Note Composer</b><br />RLS Private sheet + 240-char counter</sub>
+    </td>
+    <td align="center" width="20%">
+      <img src="docs/screenshots/03-notes-feed.jpg" alt="User 1 private notes feed" width="100%" /><br />
+      <sub><b>3. User 1 Notes</b><br />Synced feed, search, ID & copy</sub>
+    </td>
+    <td align="center" width="20%">
+      <img src="docs/screenshots/04-jwt-rotation.jpg" alt="Live JWT session rotation" width="100%" /><br />
+      <sub><b>4. Live JWT Rotation</b><br />Single-use refresh token rotated</sub>
+    </td>
+    <td align="center" width="20%">
+      <img src="docs/screenshots/05-rls-isolation.jpg" alt="User 2 RLS isolation" width="100%" /><br />
+      <sub><b>5. User 2 (RLS)</b><br />Same project — User 1 notes hidden</sub>
+    </td>
+  </tr>
+</table>
 
 ## What this example demonstrates
 
